@@ -902,8 +902,9 @@ extension NextLevelSession {
                     exportSession.outputURL = exportURL
                     exportSession.outputFileType = self.fileType
                     exportSession.exportAsynchronously {
+                        let exportError = exportSession.error
                         DispatchQueue.main.async {
-                            completionHandler(exportURL, exportSession.error)
+                            completionHandler(exportURL, exportError)
                         }
                     }
                     return

@@ -659,6 +659,8 @@ extension NextLevel {
     ///   - mediaType: Specified media type (i.e. AVMediaTypeVideo, AVMediaTypeAudio, etc.)
     ///   - completionHandler: A block called with the responding access request result
     public static func requestAuthorization(forMediaType mediaType: AVMediaType, completionHandler: @escaping ((AVMediaType, NextLevelAuthorizationStatus) -> Void) ) {
+        // The handler is only ever called on the main queue, so handing it over is safe
+        nonisolated(unsafe) let completionHandler = completionHandler
         AVCaptureDevice.requestAccess(for: mediaType) { (granted: Bool) in
             // According to documentation, requestAccess runs on an arbitary queue
             DispatchQueue.main.async {
